@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F247 Travel | Phu Quoc Tours, Taxis, Car Rentals & Hotel Bookings</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Explore Phu Quoc in luxury and convenience with F247 Travel. We offer premium hotel bookings, 24/7 taxi services, car rentals (4, 7, 16 seaters), and handpicked island tours. Book instantly via WhatsApp!">
+    <meta name="keywords" content="Phu Quoc Travel, F247 Travel, Phu Quoc Tours, Car Rental Phu Quoc, Taxi Phu Quoc, 3 Island Tour, Starfish Beach, Vinpearl Safari, Cable Car Phu Quoc, Hotel Booking Phu Quoc">
+    <meta name="author" content="F247 Travel">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="F247 Travel | Best Phu Quoc Tours & Car Rentals">
+    <meta property="og:description" content="Book your hotels, private transfers, and customized tours in Phu Quoc. Instant confirmation via WhatsApp.">
+    <meta property="og:image" content="assets/hero_phu_quoc.png">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header" id="mainHeader">
+        <div class="header-container">
+            <a href="#" class="logo" id="logoLink">
+                <span class="logo-accent">F247</span> Travel
+            </a>
+            <nav class="navbar" id="mainNavbar">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#tours" class="nav-link">Tours</a>
+                <a href="#cars" class="nav-link">Car Rental</a>
+                <a href="#hotels" class="nav-link">Hotels</a>
+                <a href="#why-us" class="nav-link">Why Us</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="https://wa.me/84779828586" target="_blank" class="btn-whatsapp-header" id="whatsappHeaderBtn">
+                    <i class="fab fa-whatsapp"></i> +84 77 982 8586
+                </a>
+                <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('assets/hero_phu_quoc.png');">
+        <div class="hero-content">
+            <span class="hero-badge">Your Local Phu Quoc Travel Expert</span>
+            <h1 class="hero-title">Experience Phu Quoc <br><span class="gradient-text">Your Own Way</span></h1>
+            <p class="hero-subtitle">Premium island tours, flexible private car rentals, and luxury resort bookings. Fast, reliable, and integrated with 24/7 WhatsApp support.</p>
+            <div class="hero-cta-buttons">
+                <a href="#tours" class="btn btn-primary">Explore Tours</a>
+                <a href="#cars" class="btn btn-secondary">Rent a Car</a>
+            </div>
+        </div>
+
+        <!-- Search / Booking Console Widget -->
+        <div class="booking-console-container">
+            <div class="console-tabs">
+                <button class="console-tab active" data-target="console-tours">
+                    <i class="fas fa-route"></i> Tours & Shows
+                </button>
+                <button class="console-tab" data-target="console-cars">
+                    <i class="fas fa-car"></i> Car Rental & Taxi
+                </button>
+                <button class="console-tab" data-target="console-hotels">
+                    <i class="fas fa-hotel"></i> Hotels & Resorts
+                </button>
+            </div>
+            
+            <div class="console-content-wrapper">
+                <!-- Tour Form -->
+                <div class="console-panel active" id="console-tours">
+                    <form class="console-form" id="tourQuickForm">
+                        <div class="form-group">
+                            <label for="quickTourSelect"><i class="fas fa-map-marked-alt icon-color"></i> Select Tour / Show</label>
+                            <select id="quickTourSelect" required>
+                                <option value="" disabled selected>Where do you want to go?</option>
+                                <option value="3 Island - 4 Tour">3 Island - 4 Tour (Island Hopping & Snorkeling)</option>
+                                <option value="Starfish Beach Tour">Starfish Beach & Rach Vem Tour</option>
+                                <option value="Fishing Tour & Sunset Dinner">Squid Fishing & Sunset Dinner Tour</option>
+                                <option value="Vinpearl Safari">Vinpearl Safari Tickets & Tour</option>
+                                <option value="Grand World & VinWonders">Grand World & VinWonders Combo</option>
+                                <option value="Symphony of the Sea Show">Symphony of the Sea Show Ticket</option>
+                                <option value="Cable Car & Kiss the Sea Show">Cable Car & Kiss the Sea Show</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quickTourDate"><i class="fas fa-calendar-alt icon-color"></i> Travel Date</label>
+                            <input type="date" id="quickTourDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quickTourGuests"><i class="fas fa-users icon-color"></i> Guests</label>
+                            <select id="quickTourGuests">
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 People</option>
+                                <option value="3-5">3 - 5 People</option>
+                                <option value="6-10">6 - 10 People</option>
+                                <option value="10+">10+ People</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-console-submit" id="btnTourQuickSubmit">
+                            Book Tour via WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Car Form -->
+                <div class="console-panel" id="console-cars">
+                    <form class="console-form" id="carQuickForm">
+                        <div class="form-group">
+                            <label for="quickCarSelect"><i class="fas fa-car-side icon-color"></i> Vehicle Class</label>
+                            <select id="quickCarSelect" required>
+                                <option value="4-Seater Sedan (Vios, Civic)">4-Seater Sedan (1-3 passengers)</option>
+                                <option value="7-Seater SUV (Fortuner, Innova)">7-Seater SUV (4-5 passengers)</option>
+                                <option value="16-Seater Minivan (Ford Transit)">16-Seater Minivan (6-15 passengers)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quickCarService"><i class="fas fa-taxi icon-color"></i> Service Type</label>
+                            <select id="quickCarService" required>
+                                <option value="Airport Transfer">Airport Transfer (Pick-up / Drop-off)</option>
+                                <option value="Full Day Private Charter (8 Hours)">Full Day Charter (8 Hours)</option>
+                                <option value="Half Day Private Charter (4 Hours)">Half Day Charter (4 Hours)</option>
+                                <option value="Point-to-Point Taxi">Point-to-Point Taxi Ride</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quickCarDate"><i class="fas fa-clock icon-color"></i> Date & Time</label>
+                            <input type="datetime-local" id="quickCarDate" required>
+                        </div>
+                        <button type="submit" class="btn-console-submit" id="btnCarQuickSubmit">
+                            Request Quote via WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Hotel Form -->
+                <div class="console-panel" id="console-hotels">
+                    <form class="console-form" id="hotelQuickForm">
+                        <div class="form-group">
+                            <label for="quickHotelSelect"><i class="fas fa-hotel icon-color"></i> Resort Style</label>
+                            <select id="quickHotelSelect" required>
+                                <option value="Luxury Resort (5-Star / Beachfront)">Luxury Beach Resorts (5★)</option>
+                                <option value="Mid-Range Hotel (3-4 Star)">Mid-Range & Boutique Hotels (3-4★)</option>
+                                <option value="Homestays & Villas">Villas & Local Homestays</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quickHotelDate"><i class="fas fa-calendar-check icon-color"></i> Check-in Date</label>
+                            <input type="date" id="quickHotelDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quickHotelNights"><i class="fas fa-moon icon-color"></i> Nights</label>
+                            <select id="quickHotelNights">
+                                <option value="1">1 Night</option>
+                                <option value="2">2 Nights</option>
+                                <option value="3" selected>3 Nights</option>
+                                <option value="4">4 Nights</option>
+                                <option value="5">5 Nights</option>
+                                <option value="5+">5+ Nights</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-console-submit" id="btnHotelQuickSubmit">
+                            Inquire Hotels via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner Section -->
+    <section class="section promo-section" id="promo-banner">
+        <div class="section-container">
+            <div class="promo-grid">
+                <div class="promo-image-box">
+                    <div class="main-poster-wrapper">
+                        <img src="assets/phu_quoc_poster.jpg" alt="F247 Travel Phu Quoc Packages Poster" class="promo-poster-img" id="posterImg">
+                        <div class="poster-overlay-btn" id="viewPosterBtn">
+                            <i class="fas fa-expand-alt"></i> Click to Zoom Poster
+                        </div>
+                    </div>
+                    <div class="promo-thumbnails">
+                        <div class="promo-thumb active" data-img="assets/phu_quoc_poster.jpg" data-title="Discover Paradise Phu Quoc" data-subtitle="Official Packages & Offers" data-desc="Unlock the best of Phu Quoc island with F247 Travel's tailored packages. We coordinate transfers, theme park bookings, safari tickets, and scenic sea shows so you can travel stress-free." data-wa-text="Hello! I am interested in the F247 Discover Paradise Phu Quoc Package. Please share pricing and details.">
+                            <img src="assets/phu_quoc_poster.jpg" alt="Discover Paradise">
+                            <span>Paradise Highlights</span>
+                        </div>
+                        <div class="promo-thumb" data-img="assets/phu_quoc_itinerary.jpg" data-title="4 Days 3 Nights Getaway" data-subtitle="Complete Package Itinerary" data-desc="Embark on a complete 4-day journey. Day 1: Arrival & Sunset Town multimedia shows. Day 2: 4 Islands Speedboat Tour & Hon Thom Cable Car. Day 3: Vinpearl Safari, VinWonders & Grand World. Day 4: Departure with memorable moments." data-wa-text="Hello! I would like to book the 4 Days 3 Nights Phu Quoc Tour Package. Please provide rates and options.">
+                            <img src="assets/phu_quoc_itinerary.jpg" alt="4 Days 3 Nights">
+                            <span>4D3N Itinerary</span>
+                        </div>
+                        <div class="promo-thumb" data-img="assets/phu_quoc_oneday.jpg" data-title="Phu Quoc 1 Day Experience" data-subtitle="1 Day Local Tour Highlights" data-desc="Don't miss a thing even on a short trip! Experience the authentic Pearl Farm, the famous Starfish Beach (Rach Vem) with red starfish, a local Bee Farm tour, and Venice Canal in Grand World Sleepless City." data-wa-text="Hello! I'm interested in the 1 Day Experience Tour (Pearl Farm, Starfish Beach, Bee Farm, Grand World). Please send details.">
+                            <img src="assets/phu_quoc_oneday.jpg" alt="1 Day Experience">
+                            <span>1-Day Tour</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="promo-text-box">
+                    <span class="section-subtitle" id="promoSubtitle">Official Packages & Offers</span>
+                    <h2 class="section-title text-left" id="promoTitle">Discover Paradise Phu Quoc</h2>
+                    <p id="promoDesc">Unlock the best of Phu Quoc island with F247 Travel's tailored packages. We coordinate transfers, theme park bookings, safari tickets, and scenic sea shows so you can travel stress-free.</p>
+                    <div class="promo-highlights">
+                        <div class="promo-hl-item">
+                            <i class="fas fa-check-circle" style="color: var(--primary-color);"></i>
+                            <div>
+                                <h4>All-Inclusive Planning</h4>
+                                <p>We arrange private cars, show tickets, speedboats, and accommodation in a seamless itinerary.</p>
+                            </div>
+                        </div>
+                        <div class="promo-hl-item">
+                            <i class="fas fa-check-circle" style="color: var(--primary-color);"></i>
+                            <div>
+                                <h4>Direct Local Rates</h4>
+                                <p>Get direct, wholesale price bookings for resorts, Safari, and Cable Car tickets.</p>
+                            </div>
+                        </div>
+                        <div class="promo-hl-item">
+                            <i class="fas fa-check-circle" style="color: var(--primary-color);"></i>
+                            <div>
+                                <h4>24/7 WhatsApp Support</h4>
+                                <p>Our team assists you in English and Vietnamese during your entire stay on the island.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/84779828586?text=Hello!%20I%20am%20interested%20in%20the%20F247%20Discover%20Paradise%20Phu%20Quoc%20Package.%20Please%20share%20pricing%20and%20details." target="_blank" class="btn btn-primary" id="promoBookBtn">
+                        <i class="fab fa-whatsapp"></i> Chat about This Package
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Packages Section -->
+    <section class="section tours-section" id="tours">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Exotic Journeys & Local Highlights</span>
+                <h2 class="section-title">Popular Phu Quoc Tours & Shows</h2>
+                <div class="header-line"></div>
+                <p class="section-desc">From crystalline snorkeling spots to dazzling nighttime performance arts, select your ultimate Phu Quoc experience.</p>
+                
+                <!-- Tour category filter tabs -->
+                <div class="filter-tabs" id="tourFilters">
+                    <button class="filter-tab active" data-filter="all">All Experiences</button>
+                    <button class="filter-tab" data-filter="island">Islands & Snorkeling</button>
+                    <button class="filter-tab" data-filter="shows">Theme Parks & Shows</button>
+                </div>
+            </div>
+
+            <div class="grid tour-grid" id="tourGrid">
+                
+                <!-- Tour 1: 3 Island - 4 Tour -->
+                <div class="tour-card" data-category="island">
+                    <div class="tour-image-container">
+                        <img src="assets/three_islands_tour.png" alt="3 Island - 4 Tour Snorkeling Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Best Seller</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> Full Day (8 Hours)</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.9 (280+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">3 Island - 4 Tour (Speedboat & Snorkeling)</h3>
+                        <p class="tour-description">Hop between Hon Thom, Hon Gam Ghi, Hon May Rut, and Hon Mong Tay. Swim in pristine water, view coral reefs, and enjoy a fresh seafood lunch on the island.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Shared or private speedboat</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Premium snorkeling equipment</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Flycam photos & videos included</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="3 Island - 4 Tour">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="3 Island - 4 Tour (Speedboat & Snorkeling)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 2: Starfish Beach Tour -->
+                <div class="tour-card" data-category="island">
+                    <div class="tour-image-container">
+                        <img src="assets/islands_beach.png" alt="Starfish beach Rach Vem Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Local Favorite</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> 6 Hours</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.8 (190+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Starfish Beach & Rach Vem Floating Village</h3>
+                        <p class="tour-description">Visit the famous Starfish Beach in the north. Walk on soft white sands, see wild red starfish in shallow crystal waters, and eat fresh seafood on a rustic floating restaurant.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Air-conditioned car transfer</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Local guide & seafood lunch</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Eco-friendly travel standards</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Starfish Beach Tour">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Starfish Beach & Rach Vem Tour">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 3: Cable Car & Kiss the Sea Show -->
+                <div class="tour-card" data-category="shows">
+                    <div class="tour-image-container">
+                        <img src="assets/cable_car.png" alt="Phu Quoc Cable Car & Kiss The Sea Show" class="tour-image">
+                        <span class="tour-price-tag">Must Try</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> Afternoon & Evening</span>
+                            <span><i class="fas fa-star text-warning"></i> 5.0 (340+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Hon Thom Cable Car & Kiss the Sea Show</h3>
+                        <p class="tour-description">Ride the world's longest oversea cable car to Hon Thom Island. Then experience the spectacular multimedia 'Kiss the Sea' show in Sunset Town featuring lights, fire, water, and fireworks.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Roundtrip Cable Car ticket</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Waterpark entrance included</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Premium seats for Kiss the Sea</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Cable Car Show Tour">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Cable Car & Kiss the Sea Show">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 4: Vinpearl Safari -->
+                <div class="tour-card" data-category="shows">
+                    <div class="tour-image-container">
+                        <img src="assets/safari_park.png" alt="Vinpearl Safari Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Family Friendly</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> 5-7 Hours</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.9 (410+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Vinpearl Safari Conservation Park</h3>
+                        <p class="tour-description">Vietnam's first and only open zoo conservation park. Walk through the open animal exhibits and ride the protected safari bus directly through habitats of tigers, lions, rhinos, and giraffes.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Skip-the-line entrance tickets</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Protected safari bus ride</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Animal shows & feeding events</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Vinpearl Safari">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Vinpearl Safari Entry & Tour">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 5: Grand World & VinWonders (Castle) -->
+                <div class="tour-card" data-category="shows">
+                    <div class="tour-image-container">
+                        <img src="assets/vinwonders_castle.png" alt="VinWonders Theme Park Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Combo Deal</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> Full Day</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.9 (420+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Grand World & VinWonders Castle Combo</h3>
+                        <p class="tour-description">Experience the fairy-tale European castle at VinWonders, enjoy high-tech rides, and visit the massive Sea Shell Aquarium. Includes transfer and entry to both parks.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Full entry tickets included</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Access to all indoor & outdoor rides</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Great for couples & family photos</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Grand World VinWonders">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Grand World & VinWonders Castle Tour">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 6: Venice Gondola Experience (Gondola Woman) -->
+                <div class="tour-card" data-category="shows">
+                    <div class="tour-image-container">
+                        <img src="assets/grandworld_gondola.png" alt="Grand World Venice Gondola Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Romantic</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> 2 Hours</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.8 (180+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Colors of Venice Gondola Experience</h3>
+                        <p class="tour-description">Take a classic, romantic Italian gondola ride down the center canal of Grand World Phu Quoc. Pass under beautiful stone bridges and Venetian-style facades.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Private boat charter with boatman</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Free Venetian mask / hat props</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Perfect timing during sunset hours</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Grand World Gondola">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Colors of Venice Gondola Ride">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 7: Colors of Venice Canal Cruise (Venice Canal) -->
+                <div class="tour-card" data-category="shows">
+                    <div class="tour-image-container">
+                        <img src="assets/grandworld_venice.png" alt="Venice Canal Grand World Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Trending</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> 3 Hours</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.8 (210+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Grand World Venice Canal & Show Tour</h3>
+                        <p class="tour-description">Explore the 'Sleepless City' of Grand World. Includes a scenic gondola cruise and premium reserved seating for the 'Colors of Venice' laser and light show on the lake.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Venetian gondola ride ticket</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Guided walk of the local landmarks</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Colors of Venice water show seat</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Grand World Venice">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Venice Canal & Show Tour">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 8: Symphony of the Sea Show (Show Castle) -->
+                <div class="tour-card" data-category="shows">
+                    <div class="tour-image-container">
+                        <img src="assets/vinwonders_show.png" alt="Symphony of the Sea Show Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Spectacular</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> 1.5 Hours</span>
+                            <span><i class="fas fa-star text-warning"></i> 5.0 (290+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Symphony of the Sea Laser & Fountain Show</h3>
+                        <p class="tour-description">A world-class visual feast. Watch the fairy-tale castle light up with projection mapping, massive water fountains, lasers, flame jets, and fireworks synced to a musical score.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Reserved zone entrance tickets</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Premium view facing the main castle</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Roundtrip shuttle from Duong Dong</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Symphony of the Sea">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Symphony of the Sea Show Tickets">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 9: VinWonders Fountain Photoshoot (Fountain Woman) -->
+                <div class="tour-card" data-category="shows">
+                    <div class="tour-image-container">
+                        <img src="assets/vinwonders_fountain.png" alt="VinWonders Fountain Photoshoot Phu Quoc" class="tour-image">
+                        <span class="tour-price-tag">Insta-Worthy</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> Half Day</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.9 (130+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">VinWonders Fountain & Castle Portrait Tour</h3>
+                        <p class="tour-description">Our professional local photographer will guide you to the best scenic spots in VinWonders, including the giant octopus fountain and the castle, to capture beautiful portraits.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Professional local photographer</li>
+                            <li><i class="fas fa-check-circle text-success"></i> 50+ professionally edited photos</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Includes standard admission ticket</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="VinWonders Photoshoot">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="VinWonders Portrait Photoshoot Tour">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 10: Fishing & Squid Tour -->
+                <div class="tour-card" data-category="island">
+                    <div class="tour-image-container">
+                        <img src="assets/hero_phu_quoc.png" alt="Squid Fishing Phu Quoc Sunset" class="tour-image">
+                        <span class="tour-price-tag">Popular</span>
+                    </div>
+                    <div class="tour-details">
+                        <div class="tour-meta">
+                            <span><i class="fas fa-clock"></i> 4 Hours (Evening)</span>
+                            <span><i class="fas fa-star text-warning"></i> 4.7 (140+ reviews)</span>
+                        </div>
+                        <h3 class="tour-name">Sunset Cruise & Night Squid Fishing</h3>
+                        <p class="tour-description">Watch the magnificent Phu Quoc sunset from the deck of a local boat, try your hand at traditional squid fishing under the lights, and enjoy a delicious fresh-caught seafood BBQ dinner.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check-circle text-success"></i> Boat charter & fishing gear</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Freshly prepared onboard dinner</li>
+                            <li><i class="fas fa-check-circle text-success"></i> Hotel pickup in Duong Dong</li>
+                        </ul>
+                        <div class="tour-actions">
+                            <button class="btn btn-outline btn-tour-details" data-tour="Fishing Tour">Details</button>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="tour" data-name="Sunset & Night Squid Fishing Tour">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Rental & Taxi Services Section -->
+    <section class="section cars-section" id="cars">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Comfortable & Secure Transportation</span>
+                <h2 class="section-title">Car Rental & 24/7 Taxi Services</h2>
+                <div class="header-line"></div>
+                <p class="section-desc">Hire clean, air-conditioned passenger cars with polite, experienced local drivers. Best choice for airport pickups, tours, and transfers.</p>
+            </div>
+
+            <!-- Fleet presentation layout -->
+            <div class="fleet-showcase-container">
+                <div class="fleet-image-panel">
+                    <img src="assets/car_fleet.png" alt="F247 Travel Car Fleet" class="fleet-image">
+                    <div class="fleet-badge-floating">
+                        <h4>All Cars Include:</h4>
+                        <ul>
+                            <li><i class="fas fa-snowflake"></i> Powerful Air Conditioning</li>
+                            <li><i class="fas fa-user-shield"></i> Premium Passenger Insurance</li>
+                            <li><i class="fas fa-user-tie"></i> Local Driver who knows local routes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="fleet-cards-list">
+                    
+                    <!-- Car 1: 4 Seater -->
+                    <div class="car-item-card">
+                        <div class="car-header">
+                            <div class="car-info">
+                                <h3 class="car-model">4-Seater Sedan</h3>
+                                <p class="car-sub">Toyota Vios, Kia Cerato, Hyundai Accent</p>
+                            </div>
+                            <span class="car-capacity"><i class="fas fa-users"></i> 1 - 3 guests</span>
+                        </div>
+                        <div class="car-details-body">
+                            <p>Perfect for business travelers, couples, or small families. Quiet, sleek, and highly fuel-efficient for quick transfers around Duong Dong.</p>
+                            <div class="car-pricing">
+                                <div class="price-item">
+                                    <span class="price-label">Airport Transfer</span>
+                                    <span class="price-val">From 180,000 VND</span>
+                                </div>
+                                <div class="price-item">
+                                    <span class="price-label">Full Day Tour (8h)</span>
+                                    <span class="price-val">From 900,000 VND</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-action">
+                            <button class="btn btn-primary w-full btn-book-whatsapp" data-type="car" data-name="4-Seater Sedan Service">Book 4-Seater via WhatsApp</button>
+                        </div>
+                    </div>
+
+                    <!-- Car 2: 7 Seater -->
+                    <div class="car-item-card">
+                        <div class="car-header">
+                            <div class="car-info">
+                                <h3 class="car-model">7-Seater SUV & MPV</h3>
+                                <p class="car-sub">Toyota Innova Cross, Toyota Fortuner, Mitsubishi Xpander</p>
+                            </div>
+                            <span class="car-capacity"><i class="fas fa-users"></i> 4 - 5 guests</span>
+                        </div>
+                        <div class="car-details-body">
+                            <p>Highly recommended for families with luggage. Brand-new Toyota Innova Cross with excellent height and road comfort for trips to Starfish Beach or southern ports.</p>
+                            <div class="car-images-preview">
+                                <img src="assets/car_innova_cross_grandworld.jpg" alt="Toyota Innova Cross at Grand World" class="car-preview-img">
+                                <img src="assets/car_innova_cross_hotel.jpg" alt="Toyota Innova Cross" class="car-preview-img">
+                            </div>
+                            <div class="car-pricing">
+                                <div class="price-item">
+                                    <span class="price-label">Airport Transfer</span>
+                                    <span class="price-val">From 230,000 VND</span>
+                                </div>
+                                <div class="price-item">
+                                    <span class="price-label">Full Day Tour (8h)</span>
+                                    <span class="price-val">From 1,100,000 VND</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-action">
+                            <button class="btn btn-primary w-full btn-book-whatsapp" data-type="car" data-name="7-Seater SUV Service">Book 7-Seater via WhatsApp</button>
+                        </div>
+                    </div>
+
+                    <!-- Car 3: 16 Seater -->
+                    <div class="car-item-card">
+                        <div class="car-header">
+                            <div class="car-info">
+                                <h3 class="car-model">16-Seater Luxury Minivan</h3>
+                                <p class="car-sub">Hyundai Solati VIP Lounge, Ford Transit</p>
+                            </div>
+                            <span class="car-capacity"><i class="fas fa-users"></i> 6 - 15 guests</span>
+                        </div>
+                        <div class="car-details-body">
+                            <p>Great for group vacations, corporate teams, golf tours, or large family gatherings. Spacy overhead room and massive trunk storage space.</p>
+                            <div class="car-images-preview">
+                                <img src="assets/car_solati_vip.jpg" alt="Hyundai Solati VIP Lounge DCar" class="car-preview-img" style="grid-column: span 2; height: 160px;">
+                            </div>
+                            <div class="car-pricing">
+                                <div class="price-item">
+                                    <span class="price-label">Airport Transfer</span>
+                                    <span class="price-val">From 380,000 VND</span>
+                                </div>
+                                <div class="price-item">
+                                    <span class="price-label">Full Day Tour (8h)</span>
+                                    <span class="price-val">From 1,500,000 VND</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-action">
+                            <button class="btn btn-primary w-full btn-book-whatsapp" data-type="car" data-name="16-Seater Minivan Service">Book 16-Seater via WhatsApp</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotel Booking section -->
+    <section class="section hotels-section" id="hotels">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Luxury & Boutique Stays</span>
+                <h2 class="section-title">Curated Resorts & Hotel Bookings</h2>
+                <div class="header-line"></div>
+                <p class="section-desc">We work directly with top-rated hotels, private beach villas, and local homestays in Phu Quoc to guarantee you the lowest direct-booking rates.</p>
+            </div>
+
+            <div class="grid hotels-grid">
+                
+                <!-- Hotel 1 -->
+                <div class="hotel-card">
+                    <div class="hotel-img-container">
+                        <img src="assets/hero_phu_quoc.png" alt="Vinpearl Resort Spa Phu Quoc" class="hotel-img">
+                        <span class="hotel-badge">5★ Luxury</span>
+                    </div>
+                    <div class="hotel-info-box">
+                        <h3 class="hotel-title">Vinpearl Resort & Spa Phu Quoc</h3>
+                        <p class="hotel-loc"><i class="fas fa-map-marker-alt"></i> Bai Dai Beach, North Phu Quoc</p>
+                        <p class="hotel-description">Indulge in absolute luxury, private sandy beach, grand outdoor pools, close to VinWonders Theme Park and Safari.</p>
+                        <div class="hotel-footer">
+                            <div class="hotel-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="hotel" data-name="Vinpearl Resort & Spa Phu Quoc">Inquire Rates</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 2 -->
+                <div class="hotel-card">
+                    <div class="hotel-img-container">
+                        <img src="assets/islands_beach.png" alt="Sunset Sanato Resort Phu Quoc" class="hotel-img">
+                        <span class="hotel-badge">4★ Beachfront</span>
+                    </div>
+                    <div class="hotel-info-box">
+                        <h3 class="hotel-title">Sunset Sanato Resort & Villas</h3>
+                        <p class="hotel-loc"><i class="fas fa-map-marker-alt"></i> Bai Truong, Duong To</p>
+                        <p class="hotel-description">Famous for its surreal art installations on the beach, gorgeous sunset views, beachfront dining, and cozy family villas.</p>
+                        <div class="hotel-footer">
+                            <div class="hotel-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="hotel" data-name="Sunset Sanato Resort Phu Quoc">Inquire Rates</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel 3 -->
+                <div class="hotel-card">
+                    <div class="hotel-img-container">
+                        <img src="assets/cable_car.png" alt="Boutique Hotel Sunset Town Phu Quoc" class="hotel-img">
+                        <span class="hotel-badge">Boutique Eco</span>
+                    </div>
+                    <div class="hotel-info-box">
+                        <h3 class="hotel-title">Sunset Town Boutique Lodges</h3>
+                        <p class="hotel-loc"><i class="fas fa-map-marker-alt"></i> Sunset Town, An Thoi</p>
+                        <p class="hotel-description">Charming Mediterranean-style boutique hotels with ocean view, walking distance to Cable Car station and Kiss the Sea show.</p>
+                        <div class="hotel-footer">
+                            <div class="hotel-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <button class="btn btn-primary btn-book-whatsapp" data-type="hotel" data-name="Sunset Town Boutique Lodges">Inquire Rates</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="section features-section" id="why-us">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Promise to Travelers</span>
+                <h2 class="section-title">Why Travel With F247 Travel?</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="features-grid">
+                
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>Instant WhatsApp Connect</h3>
+                    <p>No complex booking systems. Text us directly, align on details, and confirm within minutes. Real-time updates on your phone.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Licensed & Verified Drivers</h3>
+                    <p>All taxi & rental vehicles run with verified, professional local drivers. Ensuring passenger safety, comfort, and zero scams.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Best Value Guarantee</h3>
+                    <p>Transparent local pricing. No hidden booking fees, no sudden price spikes, and direct local tour operator rates.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-box">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Island Assistance</h3>
+                    <p>We are a local Phu Quoc agency. If your plans change, weather shifts, or you need support, we are physically here to assist you.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-container">
+            <div class="contact-grid-wrapper">
+                
+                <div class="contact-info-panel">
+                    <span class="section-subtitle">Get In Touch</span>
+                    <h2 class="section-title text-left">Connect with F247 Travel</h2>
+                    <p class="contact-intro">Have questions about tour scheduling, private car availability, or local resorts? Drop us a line or text us on WhatsApp.</p>
+                    
+                    <div class="contact-details-list">
+                        <div class="contact-detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Our Location</h4>
+                                <p>Duong Dong, Phu Quoc Island, Kien Giang, Vietnam</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i class="fab fa-whatsapp text-success-color"></i>
+                            <div>
+                                <h4>WhatsApp Support</h4>
+                                <p><a href="https://wa.me/84779828586" target="_blank">+84 77 982 8586</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email Address</h4>
+                                <p>booking@f247travel.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/84779828586" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-panel">
+                    <h3>Send Us an Inquiry</h3>
+                    <form id="contactGeneralForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">WhatsApp Number</label>
+                                <input type="tel" id="contactPhone" placeholder="+84 ..." required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactService">Interested Service</label>
+                            <select id="contactService">
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Phu Quoc Tour Packages">Phu Quoc Tour Packages</option>
+                                <option value="Car Rental / Private Taxi">Car Rental / Private Taxi</option>
+                                <option value="Resort Bookings">Resort Bookings</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Special Request / Messages</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Mention dates, passenger count, preferred hotels, or custom itineraries..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full">Send Inquiry via WhatsApp</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand-box">
+                <a href="#" class="logo">
+                    <span class="logo-accent">F247</span> Travel
+                </a>
+                <p>Providing high-quality tour, hotel, and private taxi services across Phu Quoc island. Your ultimate tropical gateway partner.</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <h4>Explore Services</h4>
+                <ul>
+                    <li><a href="#tours">Island Hop Snorkeling</a></li>
+                    <li><a href="#tours">Vinpearl Safari & Wonders</a></li>
+                    <li><a href="#tours">Kiss the Sea & Cable Car</a></li>
+                    <li><a href="#cars">Airport Taxi Transfer</a></li>
+                    <li><a href="#hotels">Premium Beachfront Resorts</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-group">
+                <h4>Quick Access</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tours">Tour Packages</a></li>
+                    <li><a href="#cars">Car Rental</a></li>
+                    <li><a href="#hotels">Hotels</a></li>
+                    <li><a href="#contact">Contact Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 F247 Travel. All rights reserved. Built with love for Phu Quoc travelers.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal (Dynamic for all book buttons) -->
+    <div class="booking-modal-overlay" id="bookingModal">
+        <div class="booking-modal">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            <div class="modal-header">
+                <h3 id="modalTitle">Inquire about Service</h3>
+                <p>Fill out the form below. Clicking submit will automatically direct you to WhatsApp to coordinate with our booking manager.</p>
+            </div>
+            <form id="modalInquiryForm">
+                <input type="hidden" id="modalServiceType">
+                
+                <div class="form-group">
+                    <label for="modalItemName">Selected Offer / Package</label>
+                    <input type="text" id="modalItemName" readonly>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalCustName">Your Name</label>
+                        <input type="text" id="modalCustName" placeholder="Manav" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalCustPhone">WhatsApp Number</label>
+                        <input type="tel" id="modalCustPhone" placeholder="+91 ..." required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modalDate" id="modalDateLabel">Target Date</label>
+                        <input type="date" id="modalDate" required>
+                    </div>
+                    <div class="form-group" id="modalExtraGroup">
+                        <label for="modalExtraField" id="modalExtraLabel">Details</label>
+                        <select id="modalExtraField">
+                            <!-- Populated dynamically based on service type -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modalNotes">Custom Requests (Optional)</label>
+                    <textarea id="modalNotes" rows="3" placeholder="Hotel preferences, flight numbers, child seats, diet requirements..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full" id="modalSubmitBtn">
+                    <i class="fab fa-whatsapp"></i> Confirm & Book on WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Details Modal (Dynamic for detailed tour specifications) -->
+    <div class="details-modal-overlay" id="detailsModal">
+        <div class="details-modal">
+            <button class="modal-close" id="detailsCloseBtn">&times;</button>
+            <div class="details-modal-content" id="detailsModalContent">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/84779828586?text=Hello%20F247%20Travel!%20I'd%20like%20to%20know%20more%20about%20your%20Phu%20Quoc%20services." target="_blank" class="floating-whatsapp" aria-label="Chat with F247 Travel on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat With Us 24/7!</span>
+    </a>
+
+    <!-- Custom Logic Script -->
+    <script src="index.js"></script>
+</body>
+</html>
